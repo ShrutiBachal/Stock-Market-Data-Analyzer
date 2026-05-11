@@ -12,6 +12,7 @@ from src.visualization import (
     plot_moving_averages,
     plot_return_distribution
 )
+from src.report_generator import generate_report
 
 def main():
 
@@ -89,7 +90,8 @@ def main():
 
     plot_return_distribution(data, ticker)
 
-
+    # Generate Report
+    generate_report(data, summary, ticker)
 
 if __name__ == "__main__":
     main()
