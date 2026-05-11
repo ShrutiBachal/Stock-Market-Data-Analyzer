@@ -7,6 +7,11 @@ from src.analysis import (
     highest_lowest_prices,
     generate_summary
 )
+from src.visualization import (
+    plot_stock_price,
+    plot_moving_averages,
+    plot_return_distribution
+)
 
 def main():
 
@@ -76,6 +81,14 @@ def main():
             print(f" {key:20} : {value:>9}")
     
     print("="*30 + "\n")
+
+    # Visualizations
+    plot_stock_price(data, ticker)
+
+    plot_moving_averages(data, ticker)
+
+    plot_return_distribution(data, ticker)
+
 
 
 if __name__ == "__main__":
