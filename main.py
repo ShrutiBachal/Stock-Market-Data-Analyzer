@@ -1,4 +1,12 @@
 from src.data_collection import fetch_stock_data
+from src.data_cleaning import clean_stock_data
+from src.analysis import (
+    calculate_daily_returns,
+    calculate_moving_averages,
+    calculate_volatility,
+    highest_lowest_prices,
+    generate_summary
+)
 
 def main():
 
@@ -20,12 +28,55 @@ def main():
     else:
         print("\nData fetched successfully!")
         print(data.head())
-        print("\nData shape:", data.shape)
-        print("\nData columns:", data.columns)
-        print("\nData info:", data.info())
-        print("\nData description:", data.describe())
-        print("\nData head:", data.head())
-        print("\nData tail:", data.tail())
-        
+        print("\nData shape:\n", data.shape)
+        print("\nData columns:\n", data.columns)
+        print("\nData info:\n", data.info())
+        print("\nData description:\n", data.describe())
+        print("\nData head:\n", data.head())
+        print("\nData tail:\n", data.tail())
+
+    # Clean Data
+    data = clean_stock_data(data, ticker)
+    print("\nData cleaned successfully!")
+    print(data.head())
+    print("\nData shape:\n", data.shape)
+    print("\nData columns:\n", data.columns)
+    print("\nData info:\n", data.info())
+    print("\nData description:\n", data.describe())
+    print("\nData head:\n", data.head())
+    print("\nData tail:\n", data.tail())
+
+    # Analysis
+    data = calculate_daily_returns(data)
+
+    data = calculate_moving_averages(data)
+
+    volatility = calculate_volatility(data)
+
+    highest, lowest = highest_lowest_prices(data)
+
+    summary = generate_summary(
+        data,
+        volatility,
+        highest,
+        lowest
+    )
+
+    # Print Summary
+    print("\n" + "="*30)
+    print("      ANALYSIS SUMMARY")
+    print("="*30)
+
+    for key, value in summary.items():
+        if "Price" in key:
+            print(f" {key:20} : ${value:>8.2f}")
+        elif "Volatility" in key:
+            print(f" {key:20} : {value:>9.4f}")
+        else:
+            print(f" {key:20} : {value:>9}")
+    
+    print("="*30 + "\n")
+
+
 if __name__ == "__main__":
     main()
